@@ -1,0 +1,14 @@
+{
+  "name": "dutch-learning",
+  "version": "0.1.0",
+  "description": "Interactive Dutch language learning tools — vocabulary quiz, pronunciation guide (with IPA), and verb conjugation trainer",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

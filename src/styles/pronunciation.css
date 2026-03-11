@@ -1,0 +1,172 @@
+/* Pronunciation page — light editorial theme */
+/* See dutch-pronunciation.html for the full original styles.
+   This file should be populated when extracting the pronunciation
+   component properly into src/components/pronunciation.js */
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Source Serif 4', Georgia, serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.pron-header {
+  padding: var(--space-xl) var(--space-2xl) var(--space-lg);
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.logo em { color: var(--rust, var(--orange)); font-style: italic; }
+.logo-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-light); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem; }
+
+/* ── Tab nav ─────────────────────────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  padding: 0 var(--space-2xl);
+  border-bottom: 1px solid var(--rule-light);
+  background: white;
+  overflow-x: auto;
+}
+.tab {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.3rem;
+  border: none;
+  background: transparent;
+  color: var(--muted-light);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.tab:hover { color: var(--orange); }
+.tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.pron-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-2xl);
+}
+
+/* ── IPA intro ───────────────────────────────────────────────────── */
+.ipa-intro {
+  background: var(--teal);
+  color: white;
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2xl);
+  display: flex;
+  gap: var(--space-lg);
+}
+.ipa-intro-icon { font-size: 2rem; flex-shrink: 0; }
+.ipa-intro h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.ipa-intro p { font-size: 0.88rem; opacity: 0.85; line-height: 1.6; }
+.ipa-key { display: flex; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-sm); font-size: 0.82rem; opacity: 0.9; }
+.ipa-key strong {
+  font-family: var(--font-mono);
+  background: rgba(255,255,255,0.15);
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  margin-right: 0.25rem;
+}
+
+/* ── Sections ────────────────────────────────────────────────────── */
+section { margin-bottom: var(--space-2xl); }
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.section-heading::after { content: ''; flex: 1; height: 1px; background: var(--rule-light); }
+.section-note { font-size: 0.85rem; color: var(--muted-light); font-style: italic; margin-bottom: var(--space-lg); }
+
+/* ── Sound cards ─────────────────────────────────────────────────── */
+.sound-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-sm); }
+
+.sound-card {
+  background: white;
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.sound-card:hover { border-color: var(--orange); box-shadow: 0 2px 8px rgba(181,65,26,0.1); }
+.sound-card.expanded { border-color: var(--orange); background: #FFF3CD; }
+
+.sound-header { display: flex; align-items: baseline; gap: var(--space-sm); margin-bottom: 0.35rem; }
+.sound-letter { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--orange); line-height: 1; }
+.ipa-symbol { font-size: 1rem; }
+.sound-label { font-size: 0.75rem; color: var(--muted-light); font-style: italic; }
+.sound-desc { font-size: 0.85rem; line-height: 1.5; }
+
+.sound-examples {
+  display: none;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule-light);
+}
+.sound-card.expanded .sound-examples { display: block; }
+.example-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.18rem 0; font-size: 0.85rem; gap: var(--space-sm); }
+.ex-dutch { font-weight: 600; }
+.ex-english { color: var(--muted-light); font-style: italic; font-size: 0.8rem; }
+.sound-tip { font-size: 0.8rem; color: var(--muted-light); margin-top: 0.5rem; line-height: 1.5; }
+
+.tip-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm); margin-top: var(--space-sm); }
+.tag--hard   { background: #FDECEA; color: var(--orange); }
+.tag--medium { background: #FFF3CD; color: #856404; }
+.tag--easy   { background: #D4EDDA; color: #155724; }
+
+/* ── Callout ─────────────────────────────────────────────────────── */
+.callout { display: flex; gap: var(--space-md); background: #EEE8DC; border: 1px solid var(--rule-light); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-lg); font-size: 0.88rem; line-height: 1.6; color: var(--muted-light); }
+.callout-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+/* ── Stress section ──────────────────────────────────────────────── */
+.stress-section { max-width: 700px; }
+.stress-box { background: white; border: 1px solid var(--rule-light); border-left: 4px solid var(--gold); padding: var(--space-md) var(--space-lg); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: var(--space-md); }
+.stress-box h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+.stress-box p { font-size: 0.88rem; color: var(--muted-light); line-height: 1.6; }
+.stress-examples { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-sm); }
+.stress-ex { font-size: 0.82rem; background: #EEE8DC; border: 1px solid var(--rule-light); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); }
+
+/* ── IPA reference table ─────────────────────────────────────────── */
+.ref-subhead { font-family: var(--font-display); font-size: 1rem; color: var(--orange); margin: var(--space-lg) 0 var(--space-sm); }
+.ipa-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: white; border: 1px solid var(--rule-light); border-radius: var(--radius-md); overflow: hidden; }
+.ipa-table th { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: white; padding: 0.55rem 0.9rem; text-align: left; }
+.ipa-table td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--rule-light); vertical-align: top; }
+.ipa-table tr:last-child td { border-bottom: none; }
+.ipa-table tr:hover td { background: #EEE8DC; }
+.ipa-table .sym { font-size: 0.95rem; font-weight: 500; }
+.ipa-table .approx { color: var(--muted-light); font-style: italic; }
+.ipa-table .note-col { color: var(--muted-light); font-size: 0.8rem; }
+
+@media (max-width: 600px) {
+  .pron-main { padding: var(--space-lg) var(--space-md); }
+  .pron-header { padding: var(--space-lg) var(--space-md); }
+  .tab-nav { padding: 0 var(--space-md); }
+  .ipa-intro { flex-direction: column; }
+  .sound-grid { grid-template-columns: 1fr; }
+}
