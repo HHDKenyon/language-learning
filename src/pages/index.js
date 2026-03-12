@@ -1,6 +1,29 @@
 import { initNav } from '../components/nav.js'
+import { getQuizProgress, getConjProgress } from '../store.js'
 
 initNav(null)  // no active link on the homepage
+
+// ─── Progress helpers ────────────────────────────────────────────────────────
+
+function quizSummary() {
+  const progress = getQuizProgress()
+  const entries = Object.values(progress)
+  if (!entries.length) return ''
+  const done = entries.length
+  const avg = Math.round(entries.reduce((s, e) => s + e.bestScore, 0) / done)
+  return `<div class="hero-card__progress">${done}/5 categories &middot; avg best ${avg}%</div>`
+}
+
+function conjSummary() {
+  const progress = getConjProgress()
+  const entries = Object.values(progress)
+  if (!entries.length) return ''
+  const done = entries.length
+  const avg = Math.round(entries.reduce((s, e) => s + e.bestScore, 0) / done)
+  return `<div class="hero-card__progress">${done}/16 verbs &middot; avg best ${avg}%</div>`
+}
+
+// ─── Render ──────────────────────────────────────────────────────────────────
 
 const app = document.getElementById('app')
 app.innerHTML = `
@@ -14,6 +37,7 @@ app.innerHTML = `
           <div class="hero-card__icon">🃏</div>
           <div class="hero-card__title">Vocabulary Quiz</div>
           <div class="hero-card__desc">Five categories — basics, numbers, phrases, grammar, and colours. Multiple choice with IPA and explanatory notes.</div>
+          ${quizSummary()}
         </a>
         <a class="hero-card" href="/pronunciation.html">
           <div class="hero-card__icon">🔤</div>
@@ -24,6 +48,7 @@ app.innerHTML = `
           <div class="hero-card__icon">📐</div>
           <div class="hero-card__title">Verb Conjugation</div>
           <div class="hero-card__desc">Reference tables and a type-in quiz for 16 verbs. Present, past, and perfect tense with IPA for every form.</div>
+          ${conjSummary()}
         </a>
       </nav>
     </div>

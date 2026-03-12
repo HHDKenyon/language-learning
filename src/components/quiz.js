@@ -7,6 +7,7 @@
 
 import { VOCAB, VOCAB_CATEGORY_ORDER, CHEAT_SHEET } from '../data/vocabulary.js'
 import { shuffle } from '../utils.js'
+import { saveQuizResult, getQuizProgress } from '../store.js'
 
 // ─── State ───────────────────────────────────────────────────────────────────
 
@@ -26,6 +27,7 @@ export function initQuiz(containerId = 'app') {
   if (!container) throw new Error(`#${containerId} not found`)
   container.innerHTML = buildShell()
   bindModeButtons()
+  renderModeBadges()
   startQuiz('basics')
 }
 
@@ -155,6 +157,9 @@ function showResults() {
   `
   results.classList.add('show')
 
+  saveQuizResult(state.category, state.score, state.questions.length)
+  renderModeBadges()
+
   document.getElementById('retry-btn').addEventListener('click', () => startQuiz(state.category))
   document.getElementById('next-topic-btn').addEventListener('click', () => {
     const idx = VOCAB_CATEGORY_ORDER.indexOf(state.category)
@@ -190,6 +195,21 @@ function renderCheatSheet() {
 function updateScore() {
   getEl('score-display').textContent =
     `Score: ${state.score} / ${state.totalAnswered}`
+}
+
+function renderModeBadges() {
+  const progress = getQuizProgress()
+  document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+    const key = btn.dataset.mode
+    const prev = progress[key]
+    btn.querySelector('.mode-btn-badge')?.remove()
+    if (prev) {
+      const badge = document.createElement('span')
+      badge.className = 'mode-btn-badge'
+      badge.textContent = `${prev.bestScore}%`
+      btn.appendChild(badge)
+    }
+  })
 }
 
 function getEl(id) {

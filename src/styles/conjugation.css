@@ -85,6 +85,17 @@ body {
 .verb-btn:hover { background: rgba(255,255,255,0.04); }
 .verb-btn.active { background: rgba(232,160,32,0.1); border-left-color: var(--accent); color: var(--accent); }
 
+.verb-progress-badge {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  background: var(--green);
+  color: #fff;
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
 .verb-tag {
   font-family: var(--font-mono);
   font-size: 0.6rem;
