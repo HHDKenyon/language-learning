@@ -7,6 +7,7 @@
 
 import { VERBS, VERB_GROUPS } from '../data/verbs.js'
 import { shuffle, checkAnswer } from '../utils.js'
+import { saveConjResult, getConjProgress } from '../store.js'
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
@@ -30,6 +31,7 @@ export function initConjugation(containerId = 'app') {
   container.innerHTML = buildShell()
   bindSidebar()
   bindModePills()
+  renderSidebarBadges()
   renderReference()
 }
 
@@ -101,7 +103,7 @@ function startQuiz() {
   v.past.forEach(r    => qs.push({ tense: 'past',    ...r, infinitive: v.infinitive, english: v.english }))
   qs.push({ tense: 'participle', pronoun: `${v.aux} + ?`, form: v.participle, ipa: v.participle_ipa, infinitive: v.infinitive, english: v.english })
 
-  state.quiz = { questions: shuffle(qs), index: 0, score: 0, streak: 0, answered: false }
+  state.quiz = { questions: shuffle(qs), index: 0, score: 0, streak: 0, bestStreak: 0, answered: false }
   renderQuizQuestion()
 }
 
@@ -163,6 +165,7 @@ function renderQuizQuestion() {
     if (correct) {
       state.quiz.score++
       state.quiz.streak++
+      state.quiz.bestStreak = Math.max(state.quiz.bestStreak, state.quiz.streak)
       input.classList.add('correct')
       fb.className = 'quiz-feedback correct-fb show'
       fb.textContent = `✓ Correct! ${q.ipa}`
@@ -178,8 +181,10 @@ function renderQuizQuestion() {
 }
 
 function showQuizResults() {
-  const { score, questions } = state.quiz
+  const { score, questions, bestStreak } = state.quiz
   const pct = Math.round((score / questions.length) * 100)
+  saveConjResult(state.verb, score, questions.length, bestStreak)
+  renderSidebarBadges()
   getEl('quiz-view').innerHTML = `
     <div class="quiz-area">
       <div class="results-emoji">${pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '📚'}</div>
@@ -230,6 +235,21 @@ function bindModePills() {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function getEl(id) { return document.getElementById(id) }
+
+function renderSidebarBadges() {
+  const progress = getConjProgress()
+  document.querySelectorAll('.verb-btn[data-verb]').forEach(btn => {
+    const key = btn.dataset.verb
+    const prev = progress[key]
+    btn.querySelector('.verb-progress-badge')?.remove()
+    if (prev) {
+      const badge = document.createElement('span')
+      badge.className = 'verb-progress-badge'
+      badge.textContent = `${prev.bestScore}%`
+      btn.appendChild(badge)
+    }
+  })
+}
 
 // ─── HTML shell ───────────────────────────────────────────────────────────────
 
